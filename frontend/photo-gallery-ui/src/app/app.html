@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <a routerLink="/albums" class="brand">Photo Gallery</a>
+  <div class="nav-links">
+    <a routerLink="/albums">Albums</a>
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/my-albums">My Albums</a>
+      <span class="user-info">{{ auth.user()?.email }}</span>
+      <button (click)="auth.logout()">Logout</button>
+    } @else {
+      <a routerLink="/login">Login</a>
+    }
+  </div>
+</nav>
+
+<main>
+  <router-outlet />
+</main>

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PhotoGallery.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+284967f43c3ede95267029582a6ecb58ed465088")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3ba3f6e6c3baecaada7b5d3ecdf3780004d822b6")]
 [assembly: System.Reflection.AssemblyProductAttribute("PhotoGallery.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PhotoGallery.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

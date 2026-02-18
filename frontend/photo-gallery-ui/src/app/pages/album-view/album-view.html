@@ -1,0 +1,79 @@
+<div class="album-view-page">
+  <h2>Album Photos</h2>
+
+  @if (canUpload()) {
+    <div class="upload-section">
+      <label class="upload-btn">
+        Upload Photo
+        <input type="file" accept="image/*" (change)="onFileSelected($event)" hidden />
+      </label>
+    </div>
+  }
+
+  @if (result(); as r) {
+    @if (r.items.length === 0) {
+      <p class="empty">No photos in this album.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>File</th>
+            <th>Likes</th>
+            <th>Dislikes</th>
+            @if (auth.isLoggedIn()) {
+              <th>React</th>
+            }
+            @if (auth.isLoggedIn()) {
+              <th>Actions</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (photo of r.items; track photo.id) {
+            <tr>
+              <td>
+                <img
+                  [src]="thumbUrl(photo)"
+                  alt="thumbnail"
+                  class="thumb"
+                  (click)="openFullImage(photo)"
+                />
+              </td>
+              <td>{{ photo.fileName }}</td>
+              <td>👍 {{ photo.likeCount }}</td>
+              <td>👎 {{ photo.dislikeCount }}</td>
+              @if (auth.isLoggedIn()) {
+                <td class="react-cell">
+                  <button
+                    [class.active]="photo.currentUserReaction === 'Like'"
+                    (click)="like(photo)">
+                    👍
+                  </button>
+                  <button
+                    [class.active]="photo.currentUserReaction === 'Dislike'"
+                    (click)="dislike(photo)">
+                    👎
+                  </button>
+                </td>
+              }
+              @if (auth.isLoggedIn()) {
+                <td>
+                  @if (canDelete(photo)) {
+                    <button class="btn-danger" (click)="deletePhoto(photo.id)">Delete</button>
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <app-pagination [page]="r.page" [totalPages]="r.totalPages" (pageChange)="onPageChange($event)" />
+    }
+  }
+
+  @if (selectedImage(); as url) {
+    <app-image-modal [imageUrl]="url" (close)="closeModal()" />
+  }
+</div>

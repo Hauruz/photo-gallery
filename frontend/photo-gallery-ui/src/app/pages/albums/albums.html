@@ -1,0 +1,46 @@
+<div class="albums-page">
+  <h2>All Albums</h2>
+
+  @if (result(); as r) {
+    @if (r.items.length === 0) {
+      <p class="empty">No albums yet.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Cover</th>
+            <th>Title</th>
+            <th>Photos</th>
+            <th>Created</th>
+            @if (auth.isAdmin()) {
+              <th>Actions</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (album of r.items; track album.id) {
+            <tr>
+              <td class="cover-cell">
+                @if (album.coverThumbnailUrl) {
+                  <img [src]="coverUrl(album)" alt="cover" class="cover-img" />
+                } @else {
+                  <div class="no-cover">No photo</div>
+                }
+              </td>
+              <td><a [routerLink]="['/albums', album.id]">{{ album.title }}</a></td>
+              <td>{{ album.photoCount }}</td>
+              <td>{{ album.createdAt | date:'shortDate' }}</td>
+              @if (auth.isAdmin()) {
+                <td>
+                  <button class="btn-danger" (click)="deleteAlbum(album.id)">Delete</button>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <app-pagination [page]="r.page" [totalPages]="r.totalPages" (pageChange)="onPageChange($event)" />
+    }
+  }
+</div>
